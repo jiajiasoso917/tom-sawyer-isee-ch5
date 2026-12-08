@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Comprehension Exercise: The Adventures of Tom Sawyer — ISEE Upper Level</title>
+<style>
+  :root { --ink:#2b2620; --muted:#6b6259; --accent:#8a5a2b; --paper:#fdfaf5; --card:#ffffff; --line:#e5dccf; --green:#2e7d32; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:780px; margin:0 auto; padding:20px 18px 60px; }
+  header { text-align:center; border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:22px; }
+  header .kicker { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; }
+  h1 { font-size:26px; line-height:1.3; margin:8px 0 4px; }
+  header .sub { font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--muted); }
+  .instructions { background:#f6efe3; border:1px solid var(--line); border-radius:8px; padding:14px 16px; font-size:15px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:20px; }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card h3 { font-size:17px; margin:0 0 8px; }
+  label { display:block; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; margin:10px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #c9bda9; border-radius:6px; font-family:Arial,Helvetica,sans-serif; }
+  .btn { display:inline-block; margin-top:14px; padding:11px 22px; font-size:16px; font-family:Arial,Helvetica,sans-serif; background:var(--accent); color:#fff; border:none; border-radius:6px; cursor:pointer; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .passage p { margin:0 0 14px; font-size:17px; }
+  .passage .src { font-family:Arial,Helvetica,sans-serif; font-size:13px; color:var(--muted); }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); padding:10px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; }
+  .scorebar strong { font-size:16px; }
+  .skills { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:6px; font-size:13px; color:var(--muted); }
+  .skill-group { font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:26px 0 4px; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .q h3 { font-size:17px; margin:0 0 12px; }
+  .q .stem { font-weight:bold; }
+  .opt { display:block; width:100%; text-align:left; margin:7px 0; padding:11px 13px; font-size:15px; font-family:Georgia,serif; background:#fbf8f2; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; line-height:1.5; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt:disabled { cursor:default; }
+  .opt.correct { background:#e6f4e6; border-color:var(--green); }
+  .opt.wrong { background:#fdecea; border-color:var(--red); }
+  .feedback { display:none; margin-top:12px; padding:12px 14px; border-radius:6px; font-size:15px; }
+  .feedback.show { display:block; }
+  .feedback.good { background:#e6f4e6; border:1px solid var(--green); }
+  .feedback.bad { background:#fdecea; border:1px solid var(--red); }
+  .feedback .verdict { font-family:Arial,Helvetica,sans-serif; font-weight:bold; }
+  .final { display:none; text-align:center; padding:24px 18px; background:#f6efe3; border:2px solid var(--accent); border-radius:10px; margin-top:8px; }
+  .final.show { display:block; }
+  .final .big { font-size:34px; font-weight:bold; margin:6px 0; }
+  .hidden { display:none; }
+  @media (max-width:560px){ h1{font-size:21px;} .passage p{font-size:16px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">M2 Education · Teacher Elise · ISEE Upper Level (Grades 9–12)</div>
+    <h1>Reading Comprehension Exercise: The Adventures of Tom Sawyer</h1>
+    <div class="sub">Chapter V · Mark Twain · 400 words · 12 questions</div>
+  </header>
+
+  <div class="instructions">Read the continuous Chapter V extract carefully before answering the twelve sequenced multiple-choice questions below. Click any option (A–D) for immediate answer verification and a full analytical explanation. Your score and skill breakdown are updated as you progress.</div>
+
+  <div class="card" id="studentCard">
+    <h2>Start the exercise</h2>
+    <label for="studentName">Name</label>
+    <input type="text" id="studentName" placeholder="Your name">
+    <label for="studentClass">Class</label>
+    <input type="text" id="studentClass" placeholder="Your class">
+    <button class="btn" id="startBtn">Start reading</button>
+    <p id="startError" style="color:var(--red);font-family:Arial,sans-serif;font-size:14px;display:none;">Please enter your name and class first.</p>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div class="scorebar">
+      <span id="studentLine"></span> · <strong>Score: <span id="scoreNow">0</span> / 12</strong>
+      <div class="skills" id="skillBar"></div>
+    </div>
+
+    <div class="card passage">
+      <h2>Passage — Chapter V</h2>
+      <p>About half-past ten the cracked bell of the small church began to ring, and presently the people began to gather for the morning sermon. The Sunday-school children distributed themselves about the house and occupied pews with their parents, so as to be under supervision. Aunt Polly came, and Tom and Sid and Mary sat with her—Tom being placed next the aisle, in order that he might be as far away from the open window and the seductive outside summer scenes as possible. The crowd filed up the aisles: the aged and needy postmaster, who had seen better days; the mayor and his wife—for they had a mayor there, among other unnecessaries; the justice of the peace; the widow Douglas, fair, smart, and forty, a generous, good-hearted soul and well-to-do, her hill mansion the only palace in the town, and the most hospitable and much the most lavish in the matter of festivities that St. Petersburg could boast; the bent and venerable Major and Mrs. Ward; lawyer Riverson, the new notable from a distance; next the belle of the village, followed by a troop of lawn-clad and ribbon-decked young heart-breakers; then all the young clerks in town in a body—for they had stood in the vestibule sucking their cane-heads, a circling wall of oiled and simpering admirers, till the last girl had run their gantlet; and last of all came the Model Boy, Willie Mufferson, taking as heedful care of his mother as if she were cut glass. He always brought his mother to church, and was the pride of all the matrons. The boys all hated him, he was so good. And besides, he had been “thrown up to them” so much. His white handkerchief was hanging out of his pocket behind, as usual on Sundays—accidentally. Tom had no handkerchief, and he looked upon boys who had as snobs.</p>
+      <p>The congregation being fully assembled, now, the bell rang once more, to warn laggards and stragglers, and then a solemn hush fell upon the church which was only broken by the tittering and whispering of the choir in the gallery. The choir always tittered and whispered all through service. There was once a church choir that was not ill-bred, but I have forgotten where it was, now. It was a great many years ago, and I can scarcely remember anything about it, but I think it was in some foreign country.</p>
+      <p class="src">Source: Chapter V, Mark Twain, The Adventures of Tom Sawyer (1876), verbatim from Project Gutenberg eBook #74. 400 words.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="final" id="finalBox">
+      <h2>Your result</h2>
+      <div class="big"><span id="finalScore">0</span> / 12</div>
+      <p id="finalLine"></p>
+      <div class="skills" id="finalSkills" style="justify-content:center;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+  { label: "Main Idea", qs: [1, 2] },
+  { label: "Detail / Evidence", qs: [3, 4] },
+  { label: "Inference", qs: [5, 6] },
+  { label: "Vocabulary in Context", qs: [7, 8] },
+  { label: "Author's Purpose / Tone", qs: [9, 10] },
+  { label: "Structure / Function", qs: [11, 12] }
+];
+const LETTERS = ["A", "B", "C", "D"];
+const QUESTIONS = [
+  { n: 1, skill: 0, stem: "Which of the following best states the primary focus of the passage?",
+    options: ["The contrast between Aunt Polly’s strict household discipline and the carefree freedom of summer outside the church.",
+      "The arrival and social composition of a small-town congregation before a church service, seen through a gently satirical lens.",
+      "A sharp moral critique of religious hypocrisy among St. Petersburg’s wealthiest citizens and elected officials.",
+      "The intense rivalry between Tom Sawyer and Willie Mufferson for the admiration of the town’s adults."],
+    answer: 1,
+    explanation: "The passage chronicles the gathering of St. Petersburg’s congregation—from Aunt Polly’s family and local notables to Willie Mufferson and the choir—while using dry wit to expose small-town vanity and conventions. The remaining options narrow the passage to a minor detail or overstate its tone." },
+  { n: 2, skill: 0, stem: "Which central idea is reinforced by the descriptions of both Willie Mufferson and the church choir?",
+    options: ["Outward displays of churchgoing propriety often mask affectation or irreverence.",
+      "Older members of the congregation set a far steadier example of devotion than the youth.",
+      "Young boys in St. Petersburg are uniformly resentful of attending Sunday morning sermons.",
+      "Churches in foreign countries maintain stricter standards of worship than American frontier towns."],
+    answer: 0,
+    explanation: "Willie’s “accidentally” visible handkerchief and the choir’s habitual tittering and whispering during the service both highlight the gap between pious appearances and genuine conduct. Neither detail establishes an age-based divide or a serious comparison with foreign churches." },
+  { n: 3, skill: 1, stem: "According to the passage, why is Tom seated next to the aisle rather than near the wall of the church?",
+    options: ["So that Aunt Polly can prevent him from whispering to Sid and Mary during the sermon.",
+      "So that he can watch the prominent townspeople filing into their pews.",
+      "To keep his attention away from the tempting summer outdoors visible through the open window.",
+      "To ensure that the Sunday-school teacher can supervise his behavior from the front."],
+    answer: 2,
+    explanation: "The opening paragraph states explicitly that Tom was “placed next the aisle, in order that he might be as far away from the open window and the seductive outside summer scenes as possible.” Parental supervision is mentioned earlier as a general rule for all Sunday-school children, not as the reason for Tom’s aisle seat." },
+  { n: 4, skill: 1, stem: "Based on the passage, what distinguishes Widow Douglas from the other residents of St. Petersburg?",
+    options: ["She is the newest prominent arrival in town, having recently relocated from a distance.",
+      "She commands the most respectful silence from the young clerks waiting in the vestibule.",
+      "She sits apart from the main congregation to avoid the supervision of the town’s matrons.",
+      "She owns the town’s grandest residence and is unmatched in hosting generous social gatherings."],
+    answer: 3,
+    explanation: "The narrator notes that Widow Douglas’s hill mansion is “the only palace in the town” and describes her as “the most hospitable and much the most lavish in the matter of festivities that St. Petersburg could boast.” Lawyer Riverson, not the widow, is the newcomer from a distance." },
+  { n: 5, skill: 2, stem: "What does the narrator imply by writing that Willie Mufferson’s white handkerchief hung out of his pocket “as usual on Sundays—accidentally”?",
+    options: ["Willie is too absorbed in caring for his frail mother to notice his own untidiness.",
+      "Willie’s mother forces him to carry a handkerchief so the matrons will praise her parenting.",
+      "Willie deliberately arranges the handkerchief to advertise his refinement and social status.",
+      "Willie leaves the handkerchief exposed hoping Tom Sawyer will imitate his manners."],
+    answer: 2,
+    explanation: "Isolating “accidentally” after an em-dash signals verbal irony: because the handkerchief hangs out the exact same way every Sunday, the narrator implies Willie displays it on purpose as a mark of gentility, which is why Tom views handkerchief-owners as “snobs.”" },
+  { n: 6, skill: 2, stem: "What can be inferred about the young clerks who gather in the vestibule before entering the sanctuary?",
+    options: ["They arrive early out of eagerness to secure seats close to the morning sermon.",
+      "They are more invested in preening and admiring the young women than in attending worship.",
+      "They feel intimidated by the village belle and therefore delay walking down the aisle.",
+      "They are required by the town’s officials to wait outside until older citizens are seated."],
+    answer: 1,
+    explanation: "By characterizing the clerks as “oiled and simpering admirers” who linger sucking their cane-heads until “the last girl had run their gantlet,” the narrator implies their true priority is vanity and courtship rather than religious devotion." },
+  { n: 7, skill: 3, stem: "In the first paragraph, the phrase “run their gantlet” most nearly means:",
+    options: ["accept a formal challenge or duel",
+      "compete in a spirited race toward the pews",
+      "escape from an unexpected physical ambush",
+      "endure a crowded passage of close scrutiny"],
+    answer: 3,
+    explanation: "Historically, running the gantlet meant passing between two flanking rows of people; here, the narrator adapts the idiom playfully to describe each young woman walking past the “circling wall” of staring, smirking clerks in the vestibule." },
+  { n: 8, skill: 3, stem: "In the second paragraph, the word “ill-bred” as applied to the church choir most nearly means:",
+    options: ["poorly trained in vocal harmony",
+      "lacking in proper manners and decorum",
+      "drawn from the poorest households in town",
+      "unfamiliar with traditional church hymns"],
+    answer: 1,
+    explanation: "Because the sentence immediately follows the observation that “the choir always tittered and whispered all through service,” “ill-bred” refers specifically to rude behavior and a lack of reverence rather than musical training or economic background." },
+  { n: 9, skill: 4, stem: "In referring to the town’s mayor and his wife by adding “—for they had a mayor there, among other unnecessaries,” the narrator adopts a tone that is:",
+    options: ["earnestly proud of the village’s civic institutions",
+      "sharply indignant at municipal corruption and waste",
+      "wryly dismissive of small-town self-importance",
+      "nostalgically affectionate toward frontier politics"],
+    answer: 2,
+    explanation: "Labeling the office of mayor one of St. Petersburg’s “unnecessaries” gently mocks the modest village’s pretensions to big-city stature, conveying dry amusement rather than outrage or sentimentality." },
+  { n: 10, skill: 4, stem: "What is the author’s primary purpose in claiming at the end of the passage that he once knew a polite choir, though it was “a great many years ago” and probably “in some foreign country”?",
+    options: ["To underscore through exaggeration how universally disrespectful church choirs tend to be",
+      "To establish his credibility as a widely traveled observer of religious traditions",
+      "To excuse the St. Petersburg choir’s whispering as an unavoidable local custom",
+      "To soften his criticism of the village church by recalling a fond childhood memory"],
+    answer: 0,
+    explanation: "By pretending he can barely recall a single well-mannered choir and must relegate it to the distant past and a “foreign country,” the narrator employs deadpan hyperbole to suggest that misbehaving choirs are the rule everywhere." },
+  { n: 11, skill: 5, stem: "How does the extended catalog of villagers in the first paragraph function within the passage as a whole?",
+    options: ["It maps out the town’s social hierarchy and establishes the lively crowded scene before worship begins.",
+      "It builds narrative suspense by foreshadowing a confrontation between Tom and the town’s leaders.",
+      "It shifts focus from Aunt Polly’s household troubles to the economic decline of St. Petersburg.",
+      "It provides a chronological history of how the congregation grew over several decades."],
+    answer: 0,
+    explanation: "Moving deliberately from the needy postmaster and minor officials to the wealthy Widow Douglas, the fashionable youth, and finally the “Model Boy,” the sentence surveys St. Petersburg’s social strata and populates the sanctuary before the final bell sounds." },
+  { n: 12, skill: 5, stem: "In the overall structure of the passage, what is the primary function of the second paragraph?",
+    options: ["It resolves Tom’s resentment toward Willie Mufferson by introducing a shared distraction.",
+      "It explains why the morning sermon was delayed well past half-past ten.",
+      "It introduces the church setting after a flashback to Tom’s previous Sunday.",
+      "It transitions from the bustling arrivals to an ironic contrast between outward solemnity and the choir’s conduct."],
+    answer: 3,
+    explanation: "Once the congregation has filled the pews in the first paragraph, the second paragraph signals the start of worship with a “solemn hush,” only to undercut that reverence immediately with the tittering choir and the narrator’s parting joke." }
+];
+
+const answered = {};
+let score = 0;
+
+function skillScores() {
+  return SKILLS.map(s => {
+    let c = 0;
+    s.qs.forEach(n => { if (answered[n] === true) c++; });
+    return s.label + " " + c + "/2";
+  });
+}
+function renderSkills() {
+  const html = skillScores().map(s => "<span>" + s + "</span>").join("");
+  document.getElementById("skillBar").innerHTML = html;
+  document.getElementById("finalSkills").innerHTML = html;
+}
+
+function buildQuestions() {
+  const host = document.getElementById("questions");
+  let currentSkill = -1;
+  QUESTIONS.forEach(q => {
+    if (q.skill !== currentSkill) {
+      currentSkill = q.skill;
+      const g = document.createElement("div");
+      g.className = "skill-group";
+      g.textContent = SKILLS[q.skill].label + " — Q" + SKILLS[q.skill].qs[0] + "–Q" + SKILLS[q.skill].qs[1];
+      host.appendChild(g);
+    }
+    const div = document.createElement("div");
+    div.className = "q";
+    div.id = "q" + q.n;
+    const h = document.createElement("h3");
+    h.innerHTML = "Q" + q.n + " · " + q.stem;
+    div.appendChild(h);
+    q.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      b.innerHTML = "<strong>" + LETTERS[i] + ".</strong> " + opt;
+      b.onclick = () => answer(q, i, b, div);
+      div.appendChild(b);
+    });
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.id = "fb" + q.n;
+    div.appendChild(fb);
+    host.appendChild(div);
+  });
+}
+
+function answer(q, i, btn, div) {
+  if (answered[q.n] !== undefined) return;
+  const correct = (i === q.answer);
+  answered[q.n] = correct;
+  if (correct) score++;
+  div.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer) b.classList.add("correct");
+    if (j === i && !correct) b.classList.add("wrong");
+  });
+  const fb = document.getElementById("fb" + q.n);
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "<span class='verdict'>" + (correct ? "Correct!" : "Not quite — the correct answer is " + LETTERS[q.answer] + ".") + "</span><br>" + q.explanation;
+  document.getElementById("scoreNow").textContent = score;
+  renderSkills();
+  if (Object.keys(answered).length === 12) {
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalLine").textContent = "You answered " + score + " out of 12 correctly.";
+    document.getElementById("finalBox").classList.add("show");
+    document.getElementById("finalBox").scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+document.getElementById("startBtn").onclick = () => {
+  const name = document.getElementById("studentName").value.trim();
+  const cls = document.getElementById("studentClass").value.trim();
+  if (!name || !cls) {
+    document.getElementById("startError").style.display = "block";
+    return;
+  }
+  document.getElementById("studentLine").textContent = name + " · " + cls;
+  document.getElementById("studentCard").classList.add("hidden");
+  document.getElementById("quizArea").classList.remove("hidden");
+  renderSkills();
+  window.scrollTo(0, 0);
+};
+
+buildQuestions();
+</script>
+</body>
+</html>
